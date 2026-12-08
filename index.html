@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>برای تو ❤️</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: Tahoma, sans-serif;
+        background: radial-gradient(circle at top, #29143e, #080611 75%);
+        color: white;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow-x: hidden;
+      }
+
+      .container {
+        width: 90%;
+        max-width: 450px;
+        text-align: center;
+        padding: 30px 20px;
+        position: relative;
+        z-index: 2;
+      }
+
+      h1 {
+        color: #e9b7ff;
+        margin-bottom: 25px;
+        font-size: 25px;
+      }
+
+      button {
+        background: linear-gradient(135deg, #a855f7, #6d28d9);
+        color: white;
+        border: none;
+        padding: 18px 22px;
+        border-radius: 16px;
+        font-size: 17px;
+        font-family: Tahoma;
+        cursor: pointer;
+        box-shadow: 0 0 25px #a855f766;
+        transition: 0.3s;
+      }
+
+      button:hover {
+        transform: scale(1.05);
+        box-shadow: 0 0 35px #c084fc;
+      }
+
+      #details {
+        display: none;
+        margin-top: 25px;
+        background: #ffffff0b;
+        border: 1px solid #c084fc44;
+        border-radius: 20px;
+        padding: 25px 20px;
+        backdrop-filter: blur(10px);
+        animation: appear 1s ease;
+      }
+
+      .info {
+        margin: 15px 0;
+        font-size: 17px;
+        line-height: 2;
+      }
+
+      .special {
+        color: #e9b7ff;
+        font-weight: bold;
+      }
+
+      .final {
+        margin-top: 25px;
+        line-height: 2.2;
+        color: #ffd6f6;
+        font-size: 18px;
+      }
+
+      #musicMessage {
+        display: none;
+        margin-top: 25px;
+        color: #e9b7ff;
+        line-height: 2.2;
+        font-size: 18px;
+        animation: appear 1s ease;
+      }
+
+      #musicControl {
+        display: none;
+        margin-top: 20px;
+      }
+
+      #lastMessage {
+        display: none;
+        margin-top: 35px;
+        padding-top: 25px;
+        border-top: 1px solid #c084fc44;
+        color: #ffd6f6;
+        font-size: 19px;
+        line-height: 2.2;
+        animation: appear 1.5s ease;
+      }
+
+      .heart {
+        position: fixed;
+        bottom: -30px;
+        color: #e879f9;
+        animation: float 6s linear infinite;
+        opacity: 0.6;
+        z-index: 1;
+      }
+
+      @keyframes float {
+        0% {
+          transform: translateY(0) rotate(0deg);
+          opacity: 0;
+        }
+        20% {
+          opacity: 0.7;
+        }
+        100% {
+          transform: translateY(-110vh) rotate(360deg);
+          opacity: 0;
+        }
+      }
+
+      @keyframes appear {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <h1 id="mainTitle">یه سؤال دارم ازت...</h1>
+
+      <button id="startButton" onclick="showDetails()">
+        میخوای مشخصات خوشگل‌ترین دختر دنیا رو بدونی؟ ❤️
+      </button>
+
+      <div id="details">
+        <h1>مشخصات خوشگل‌ترین دختر دنیا 🌷</h1>
+
+        <div class="info">
+          <span class="special">نام:</span>
+          آیناز
+        </div>
+
+        <div class="info">
+          <span class="special">لبخند:</span>
+          لبخندی که یه نفر رو خوشحال می‌کنه.
+        </div>
+
+        <hr
+          style="border: 0; border-top: 1px solid #c084fc44; margin: 20px 0"
+        />
+
+        <div class="final">
+          یه چیز هست که شاید خودت ندونی...
+
+          <br /><br />
+
+          این دختر خوشگل یه پسره از ته دل دوستش داره. ❤️
+        </div>
+
+        <button id="musicButton" onclick="showMusic()" style="margin-top: 25px">
+          میدونی یه آهنگ هست که همیشه به یاد تو گوش میدم؟ 🎵
+        </button>
+
+        <div id="musicMessage">
+          آره... یه آهنگ هست که وقتی گوشش میدم، یاد تو می‌افتم ❤️
+
+          <br /><br />
+
+          بعضی آهنگا انگار برای یه نفر ساخته شدن...
+        </div>
+
+        <button id="musicControl" onclick="toggleMusic()">⏸ توقف آهنگ</button>
+
+        <div id="lastMessage">
+          و اگه هنوز نفهمیدی...
+
+          <br /><br />
+
+          این پسر تمام این سایت رو فقط برای تو ساخته. ❤️
+        </div>
+      </div>
+    </div>
+
+    <audio id="myMusic" src="music.mp3"></audio>
+
+    <script>
+      function showDetails() {
+        document.getElementById("details").style.display = "block";
+        document.getElementById("startButton").style.display = "none";
+        document.getElementById("mainTitle").style.display = "none";
+      }
+
+      function showMusic() {
+        document.getElementById("musicMessage").style.display = "block";
+        document.getElementById("musicButton").style.display = "none";
+        document.getElementById("musicControl").style.display = "inline-block";
+        document.getElementById("lastMessage").style.display = "block";
+
+        const music = document.getElementById("myMusic");
+
+        music
+          .play()
+          .then(() => {
+            document.getElementById("musicControl").innerText = "⏸ توقف آهنگ";
+          })
+          .catch(() => {
+            alert("فایل music.mp3 رو بررسی کن.");
+          });
+      }
+
+      function toggleMusic() {
+        const music = document.getElementById("myMusic");
+        const control = document.getElementById("musicControl");
+
+        if (music.paused) {
+          music.play();
+          control.innerText = "⏸ توقف آهنگ";
+        } else {
+          music.pause();
+          control.innerText = "▶ ادامه آهنگ";
+        }
+      }
+
+      // ساخت قلب های شناور
+      function createHeart() {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "♥";
+
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = 15 + Math.random() * 25 + "px";
+        heart.style.animationDuration = 4 + Math.random() * 5 + "s";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+          heart.remove();
+        }, 9000);
+      }
+
+      setInterval(createHeart, 500);
+    </script>
+  </body>
+</html>
